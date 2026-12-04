@@ -10,13 +10,13 @@ return new class extends Migration
     {
         Schema::create('stage_telemetries', function (Blueprint $table) {
             $table->id();
-            $table->foreignUuid('student_id')->constrained('students')->cascadeOnDelete();
-            $table->foreignId('stage_id')->constrained('stages')->cascadeOnDelete();
+            $table->foreignId('player_id')->constrained('players')->onDelete('cascade');
+            $table->foreignId('stage_id')->constrained('stages')->onDelete('cascade');
             $table->integer('duration_seconds');
-            $table->decimal('accuracy_percentage', 5, 2);
+            $table->float('accuracy_percentage');
             $table->integer('hints_used')->default(0);
+            $table->integer('remaining_health')->default(5);
             $table->boolean('is_completed')->default(true);
-            $table->string('next_stage_code', 10)->nullable();
             $table->timestamps();
         });
     }

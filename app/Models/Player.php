@@ -5,15 +5,11 @@ namespace App\Models;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 
-class Student extends Model
+class Player extends Model
 {
     protected $fillable = [
-        'id',
-        'anonymous_name',
+        'username',
     ];
-
-    public $incrementing = false;
-    protected $keyType = 'string';
 
     public function telemetries(): HasMany
     {

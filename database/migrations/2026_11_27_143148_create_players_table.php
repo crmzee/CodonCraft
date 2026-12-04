@@ -8,15 +8,15 @@ return new class extends Migration
 {
     public function up(): void
     {
-        Schema::create('students', function (Blueprint $table) {
-            $table->uuid('id')->primary();
-            $table->string('anonymous_name')->nullable();
+        Schema::create('players', function (Blueprint $table) {
+            $table->id();
+            $table->string('username', 20)->unique();
             $table->timestamps();
         });
     }
 
     public function down(): void
     {
-        Schema::dropIfExists('students');
+        Schema::dropIfExists('players');
     }
 };

@@ -8,13 +8,13 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
 class StageTelemetry extends Model
 {
     protected $fillable = [
-        'student_id',
+        'player_id',
         'stage_id',
         'duration_seconds',
         'accuracy_percentage',
         'hints_used',
+        'remaining_health',
         'is_completed',
-        'next_stage_code',
     ];
 
     protected $casts = [
@@ -22,9 +22,9 @@ class StageTelemetry extends Model
         'accuracy_percentage' => 'float',
     ];
 
-    public function student(): BelongsTo
+    public function player(): BelongsTo
     {
-        return $this->belongsTo(Student::class);
+        return $this->belongsTo(Player::class);
     }
 
     public function stage(): BelongsTo
