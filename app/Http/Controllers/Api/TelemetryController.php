@@ -11,7 +11,6 @@ use Illuminate\Support\Facades\Validator;
 
 class TelemetryController extends Controller
 {
-    // POST /api/register -> Daftarkan username unik (ala Instagram)
     public function register(Request $request)
     {
         $request->merge([
@@ -53,7 +52,6 @@ class TelemetryController extends Controller
         ], 201, [], JSON_PRETTY_PRINT);
     }
 
-    // GET /api/stages -> Ambil master 5 stage
     public function indexStages()
     {
         return response()->json([
@@ -62,7 +60,6 @@ class TelemetryController extends Controller
         ], 200, [], JSON_PRETTY_PRINT);
     }
 
-    // POST /api/telemetry -> Simpan progres stage & sisa health (1-5)
     public function store(Request $request)
     {
         $request->merge([
@@ -81,7 +78,6 @@ class TelemetryController extends Controller
         $player = Player::where('username', $request->username)->firstOrFail();
         $stage = Stage::where('stage_number', $request->stage_number)->firstOrFail();
 
-        // Bersihkan riwayat lama jika pemain mulai ulang dari Stage 1
         if ($request->stage_number == 1) {
             StageTelemetry::where('player_id', $player->id)->delete();
         }
@@ -107,7 +103,6 @@ class TelemetryController extends Controller
         ], 201, [], JSON_PRETTY_PRINT);
     }
 
-    // POST /api/reset-progress -> Dipanggil Unity saat Health = 0 (Game Over)
     public function resetProgress(Request $request)
     {
         $request->merge([
@@ -127,7 +122,6 @@ class TelemetryController extends Controller
         ], 200, [], JSON_PRETTY_PRINT);
     }
 
-    // GET /api/players/{username}/progress -> Cek progres untuk tombol Continue
     public function getProgress(string $username)
     {
         $cleanUsername = strtolower(trim($username));
@@ -149,7 +143,6 @@ class TelemetryController extends Controller
         ], 200, [], JSON_PRETTY_PRINT);
     }
 
-    // GET /api/leaderboard -> Peringkat pemain yang menamatkan Stage 5
     public function leaderboard()
     {
         $finishers = Player::with(['telemetries.stage'])
