@@ -12,38 +12,40 @@ class StageSeeder extends Seeder
         $stages = [
             [
                 'stage_number' => 1,
+                'zone' => 'Nukleus',
                 'stage_name' => 'Replikasi DNA',
-                'zone' => 'NUKLEUS',
-                'description' => 'Pencocokan komplementer basa nitrogen A-T dan C-G serta koreksi distorsi mutasi.',
+                'description' => 'Memilih enzim Helikase untuk membuka ritsleting untai ganda DNA sebelum proses penyalinan.',
             ],
             [
                 'stage_number' => 2,
+                'zone' => 'Nukleus',
                 'stage_name' => 'Transkripsi',
-                'zone' => 'NUKLEUS',
-                'description' => 'Pembentukan Pre-mRNA dari DNA template dengan pengenalan substitusi basa Urasil (U).',
+                'description' => 'Merakit urutan 3 basa mRNA (AUG) dari cetakan untai DNA 3\'-TAC-5\'.',
             ],
             [
                 'stage_number' => 3,
+                'zone' => 'Nukleus',
                 'stage_name' => 'RNA Splicing',
-                'zone' => 'PORI_NUKLEUS',
-                'description' => 'Pemotongan segmen Intron non-coding dan penyambungan Ekson sebelum melewati Pori Nukleus.',
+                'description' => 'Menyunting pra-mRNA dengan membuang segmen Intron A dan Intron B agar tersisa ekson matang.',
             ],
             [
                 'stage_number' => 4,
-                'stage_name' => 'Translasi Protein',
-                'zone' => 'SITOPLASMA',
-                'description' => 'Pembacaan triplet Kodon pada Ribosom, pencocokan Antikodon tRNA, dan perangkaian Asam Amino.',
+                'zone' => 'Ribosom',
+                'stage_name' => 'Translasi',
+                'description' => 'Memasangkan antikodon tRNA (3\'-UAC-5\') dan asam amino awal Metionin (Met) di ribosom.',
             ],
             [
                 'stage_number' => 5,
-                'stage_name' => 'Analisis Patologi Medis',
-                'zone' => 'SITOPLASMA',
-                'description' => 'Studi kasus klinis (Thalassemia, Anemia Sel Sabit) untuk menganalisis cacat splicing dan mutasi titik.',
+                'zone' => 'Sitoplasma',
+                'stage_name' => 'Pelipatan Protein',
+                'description' => 'Mengurutkan tahap pelipatan struktur protein secara berurutan dari Primer, Sekunder, Tersier, hingga Kuartener.',
             ],
         ];
 
-        foreach ($stages as $stage) {
-            Stage::create($stage);
+        foreach ($stages as$stage) {
+            Stage::updateOrCreate(
+                ['stage_number' => $stage['stage_number']],$stage
+            );
         }
     }
 }

@@ -9,7 +9,11 @@
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Rubik+One&display=swap" rel="stylesheet">
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; }
-    html { scroll-behavior: smooth; }
+    html, body {
+      max-width: 100%;
+      overflow-x: hidden;
+      scroll-behavior: smooth;
+    }
     body {
       min-height: 100vh;
       background-color: #070709;
@@ -22,8 +26,13 @@
       color: #ffffff;
     }
 
-    /* SVG 3D Rubik One Typography */
-    .svg-text { overflow: visible; display: block; }
+    /* SVG 3D Rubik One Typography (Responsive) */
+    .svg-text {
+      overflow: visible;
+      display: block;
+      max-width: 100%;
+      height: auto;
+    }
     .rubik-nav { font-family: 'Rubik One', sans-serif; font-size: 16px; fill: #8ECBF2; filter: url(#inner-shadow-sm); }
     .rubik-header { font-family: 'Rubik One', sans-serif; font-size: 30px; fill: #8ECBF2; filter: url(#inner-shadow-md); }
     .rubik-board { font-family: 'Rubik One', sans-serif; font-size: 21px; fill: #8ECBF2; filter: url(#inner-shadow-sm); }
@@ -34,7 +43,7 @@
       position: sticky;
       top: 0;
       z-index: 50;
-      background: rgba(12, 12, 15, 0.9);
+      background: rgba(12, 12, 15, 0.92);
       backdrop-filter: blur(10px);
       border-bottom: 1px solid rgba(255, 255, 255, 0.08);
     }
@@ -46,9 +55,9 @@
       flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
-      gap: 12px;
+      gap: 10px;
     }
-    .brand-group { display: flex; align-items: center; gap: 10px; }
+    .brand-group { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
     .nav-brand { text-decoration: none; display: inline-flex; align-items: center; }
     .admin-pill {
       background-color: #1d3142;
@@ -94,6 +103,7 @@
       cursor: pointer;
       display: inline-flex;
       align-items: center;
+      justify-content: center;
       gap: 5px;
     }
     .btn-nav-dark {
@@ -107,6 +117,9 @@
       font-weight: 700;
       text-decoration: none;
       cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
     }
     .btn-nav-danger {
       background-color: rgba(239, 68, 68, 0.14);
@@ -122,6 +135,7 @@
 
     /* Main Layout */
     .dashboard-container {
+      width: 100%;
       max-width: 1120px;
       margin: 0 auto;
       padding: 28px 20px 52px;
@@ -143,18 +157,20 @@
     .page-header {
       display: flex;
       flex-direction: column;
-      gap: 4px;
+      gap: 6px;
+      min-width: 0;
     }
     .page-subtitle {
       font-size: 13px;
       color: #a1a1aa;
       font-weight: 500;
+      line-height: 1.45;
     }
 
     /* 4 Stat Cards */
     .stats-grid {
       display: grid;
-      grid-template-columns: repeat(4, 1fr);
+      grid-template-columns: repeat(4, minmax(0, 1fr));
       gap: 14px;
     }
     .stat-box {
@@ -165,6 +181,7 @@
       flex-direction: column;
       justify-content: space-between;
       gap: 10px;
+      min-width: 0;
     }
     .stat-label {
       font-size: 11px;
@@ -178,6 +195,7 @@
       align-items: baseline;
       justify-content: space-between;
       gap: 8px;
+      flex-wrap: wrap;
     }
     .stat-value {
       font-size: 28px;
@@ -197,8 +215,12 @@
       color: #d4d4d8;
     }
 
-    /* Framed Board Containers (Matching Home & Leaderboard) */
-    .board-wrapper { position: relative; }
+    /* Framed Board Containers */
+    .board-wrapper {
+      position: relative;
+      min-width: 0;
+      width: 100%;
+    }
     .mascot-peek {
       position: absolute;
       top: -40px;
@@ -215,6 +237,7 @@
       padding: 20px 16px;
       position: relative;
       z-index: 5;
+      min-width: 0;
     }
     .board-top {
       display: flex;
@@ -224,10 +247,15 @@
       gap: 10px;
       margin-bottom: 16px;
     }
+    .board-title-box {
+      min-width: 0;
+      flex: 1 1 220px;
+    }
     .board-desc {
       font-size: 12px;
       color: #9ca3af;
       margin-top: 4px;
+      line-height: 1.4;
     }
     .board-badge {
       background-color: #27272a;
@@ -237,12 +265,13 @@
       font-weight: 700;
       padding: 5px 10px;
       border-radius: 8px;
+      white-space: nowrap;
     }
 
     /* Two Column Main Section */
     .main-grid {
       display: grid;
-      grid-template-columns: 1.35fr 1fr;
+      grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
       gap: 24px;
       align-items: start;
       margin-top: 14px;
@@ -251,7 +280,7 @@
     /* Leaderboard Table */
     .lb-grid {
       display: grid;
-      grid-template-columns: 44px 1fr 112px 58px 74px;
+      grid-template-columns: 44px minmax(0, 1fr) 112px 58px 74px;
       align-items: center;
       column-gap: 8px;
     }
@@ -279,6 +308,7 @@
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
+      min-width: 0;
     }
     .dna-hearts {
       display: flex;
@@ -291,6 +321,7 @@
       height: 20px;
       object-fit: contain;
       image-rendering: pixelated;
+      flex-shrink: 0;
     }
     .dna-icon.lost {
       opacity: 0.22;
@@ -337,9 +368,10 @@
       align-items: center;
       justify-content: space-between;
       gap: 8px;
+      flex-wrap: wrap;
     }
-    .act-user-wrap { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
-    .act-username { font-size: 13px; font-weight: 700; color: #ffffff; }
+    .act-user-wrap { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; min-width: 0; }
+    .act-username { font-size: 13px; font-weight: 700; color: #ffffff; word-break: break-word; }
     .stage-badge {
       font-size: 10px;
       font-weight: 800;
@@ -369,10 +401,17 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
+      gap: 8px;
       font-size: 11.5px;
       color: #a1a1aa;
     }
-    .act-metrics { display: flex; align-items: center; gap: 10px; font-weight: 700; color: #ffffff; }
+    .act-stage-label {
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      min-width: 0;
+    }
+    .act-metrics { display: flex; align-items: center; gap: 10px; font-weight: 700; color: #ffffff; flex-shrink: 0; }
     .act-health { display: inline-flex; align-items: center; gap: 4px; }
 
     /* Feedback CRUD Section */
@@ -389,11 +428,11 @@
       justify-content: space-between;
       gap: 14px;
     }
-    .fb-left { flex: 1; }
+    .fb-left { flex: 1; min-width: 0; }
     .fb-user-row {
       display: flex;
       align-items: center;
-      gap: 10px;
+      gap: 8px;
       margin-bottom: 8px;
       flex-wrap: wrap;
     }
@@ -426,9 +465,9 @@
       padding: 3px 10px;
       border-radius: 999px;
     }
-    .fb-msg { font-size: 13px; color: #e4e4e7; line-height: 1.5; }
+    .fb-msg { font-size: 13px; color: #e4e4e7; line-height: 1.5; word-break: break-word; }
 
-    .fb-actions { display: flex; align-items: center; gap: 8px; shrink: 0; }
+    .fb-actions { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
     .btn-mini-edit {
       background-color: #19191b;
       color: #6eb5e5;
@@ -484,7 +523,7 @@
     /* Curriculum 5 Stages */
     .stages-grid {
       display: grid;
-      grid-template-columns: repeat(5, 1fr);
+      grid-template-columns: repeat(5, minmax(0, 1fr));
       gap: 12px;
     }
     .stage-card {
@@ -494,6 +533,7 @@
       display: flex;
       flex-direction: column;
       gap: 6px;
+      min-width: 0;
     }
     .stage-card-top {
       display: flex;
@@ -523,20 +563,49 @@
     }
 
     @media (max-width: 960px) {
-      .stats-grid { grid-template-columns: repeat(2, 1fr); }
-      .main-grid { grid-template-columns: 1fr; }
-      .stages-grid { grid-template-columns: repeat(2, 1fr); }
+      .stats-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .main-grid { grid-template-columns: minmax(0, 1fr); }
+      .stages-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     }
-    @media (max-width: 540px) {
-      .stats-grid { grid-template-columns: 1fr; }
-      .stages-grid { grid-template-columns: 1fr; }
-      .edit-grid { grid-template-columns: 1fr; }
-      .fb-main { flex-direction: column; }
+
+    @media (max-width: 600px) {
+      .navbar-inner { padding: 10px 14px; gap: 8px; }
+      .nav-controls { width: 100%; justify-content: space-between; gap: 6px; }
+      .refresh-toggle { padding: 7px 10px; font-size: 11px; }
+      .btn-nav-sky, .btn-nav-dark, .btn-nav-danger { padding: 7px 10px; font-size: 11px; }
+
+      .dashboard-container { padding: 20px 12px 44px; gap: 24px; }
+      .stats-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+      .stat-box { border-width: 4px; padding: 12px 12px 10px; gap: 6px; }
+      .stat-label { font-size: 10px; }
+      .stat-value { font-size: 22px; }
+
+      .mascot-peek { width: 68px; height: 44px; top: -33px; left: 4px; }
+      .framed-box { border-width: 5px; padding: 16px 10px; }
+
+      /* Compact Mobile Leaderboard Table (Fits 360px+ without zoom out) */
+      .lb-grid {
+        grid-template-columns: 24px minmax(0, 1fr) 62px 36px 50px;
+        column-gap: 4px;
+      }
+      .lb-header { padding: 0 8px 8px; font-size: 10px; }
+      .lb-row { padding: 10px 8px; border-radius: 10px; }
+      .rank-num { font-size: 12px; }
+      .lb-user { font-size: 12px; }
+      .dna-hearts { gap: 2px; }
+      .dna-icon { width: 9px; height: 14px; }
+      .wrong-pill { font-size: 10.5px; padding: 2px 5px; }
+      .lb-time { font-size: 11.5px; }
+
+      .stages-grid { grid-template-columns: minmax(0, 1fr); }
+      .edit-grid { grid-template-columns: minmax(0, 1fr); }
+      .fb-main { flex-direction: column; gap: 10px; }
+      .fb-actions { width: 100%; justify-content: flex-end; }
     }
   </style>
 </head>
 <body>
-  <!-- SVG Inner Shadow Filters (Matching Home & Leaderboard) -->
+  <!-- SVG Inner Shadow Filters -->
   <svg width="0" height="0" style="position: absolute;" aria-hidden="true">
     <defs>
       <filter id="inner-shadow-md" x="-10%" y="-10%" width="120%" height="120%" color-interpolation-filters="sRGB">
@@ -655,7 +724,7 @@
 
         <div class="framed-box">
           <div class="board-top">
-            <div>
+            <div class="board-title-box">
               <svg class="svg-text" width="275" height="25" viewBox="0 0 275 25" aria-label="LEADERBOARD TOP 20">
                 <g class="rubik-board"><text x="0" y="19">LEADERBOARD  TOP  20</text></g>
               </svg>
@@ -667,9 +736,9 @@
           <div class="lb-header lb-grid">
             <span style="text-align: center;">Rank</span>
             <span>Username</span>
-            <span style="text-align: center;">Sisa Health</span>
+            <span style="text-align: center;">Health</span>
             <span style="text-align: center;">Salah</span>
-            <span style="text-align: right;">Total waktu</span>
+            <span style="text-align: right;">Waktu</span>
           </div>
 
           <div class="lb-list">
@@ -711,7 +780,7 @@
       <section class="board-wrapper">
         <div class="framed-box">
           <div class="board-top">
-            <div>
+            <div class="board-title-box">
               <svg class="svg-text" width="215" height="25" viewBox="0 0 215 25" aria-label="LIVE PROGRESS">
                 <g class="rubik-board"><text x="0" y="19">LIVE  PROGRESS</text></g>
               </svg>
@@ -744,7 +813,7 @@
                 </div>
 
                 <div class="act-bottom">
-                  <span style="white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 185px;">
+                  <span class="act-stage-label">
                     {{ $act['latest_stage_name'] }}
                   </span>
                   <div class="act-metrics">
@@ -770,7 +839,7 @@
     @endphp
     <section class="framed-box">
       <div class="board-top">
-        <div>
+        <div class="board-title-box">
           <svg class="svg-text" width="315" height="25" viewBox="0 0 315 25" aria-label="KELOLA PESAN & KESAN">
             <g class="rubik-board"><text x="0" y="19">KELOLA  PESAN  &amp;  KESAN</text></g>
           </svg>
@@ -857,7 +926,7 @@
     <!-- Bottom Section: Master 5 Stages Reference -->
     <section class="framed-box">
       <div class="board-top">
-        <div>
+        <div class="board-title-box">
           <svg class="svg-text" width="265" height="25" viewBox="0 0 265 25" aria-label="KURIKULUM 5 STAGE">
             <g class="rubik-board"><text x="0" y="19">KURIKULUM  5  STAGE</text></g>
           </svg>
