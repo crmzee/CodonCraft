@@ -150,7 +150,7 @@
       <p class="hero-desc">Petualangan seru di dunia DNA, dari kodon sampai protein.<br />Jaga health-mu, kejar skor, dan jadi yang tercepat.</p>
       <div class="hero-actions">
         <a href="https://github.com/crmzee/CodonCraft/releases/download/v1.0.0/CodonCraft.apk" download="CodonCraft.apk" class="btn-white">Main Sekarang</a>
-        <a href="{{ route('feedback.form') }}" class="btn-outline-dark">Pesan &amp; Kesan</a>
+        <a href="{{ route('leaderboard') }}" class="btn-outline-dark">Lihat Leaderboard</a>
       </div>
     </section>
   </main>
