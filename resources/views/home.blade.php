@@ -59,7 +59,7 @@
     .hero-mascot-svg { width: 174px; height: auto; margin-bottom: -4px; display: block; }
     .hero-desc { font-size: 13px; font-weight: 500; color: #d4d4d8; line-height: 1.6; max-width: 300px; margin-bottom: 26px; }
     .hero-actions { width: 100%; display: flex; flex-direction: column; gap: 11px; }
-    .btn-sky { width: 100%; background-color: #6eb5e5; color: #111113; border: none; border-radius: 12px; padding: 14px; font-family: inherit; font-size: 14px; font-weight: 800; text-decoration: none; text-align: center; display: block; }
+    .btn-white { width: 100%; background-color: #ffffff; color: #111113; border: none; border-radius: 12px; padding: 14px; font-family: inherit; font-size: 14px; font-weight: 800; text-decoration: none; text-align: center; display: block; }
     .btn-outline-dark { width: 100%; background-color: rgba(25, 25, 28, 0.92); color: #e4e4e7; border: 1px solid #3f3f46; border-radius: 12px; padding: 13.5px; font-family: inherit; font-size: 13.5px; font-weight: 700; text-decoration: none; text-align: center; display: block; }
 
     .site-footer { width: 100%; max-width: 440px; border-top: 1px solid rgba(255, 255, 255, 0.08); padding: 22px 18px 30px; }
@@ -149,7 +149,7 @@
       </div>
       <p class="hero-desc">Petualangan seru di dunia DNA, dari kodon sampai protein.<br />Jaga health-mu, kejar skor, dan jadi yang tercepat.</p>
       <div class="hero-actions">
-        <a href="{{ route('leaderboard') }}" class="btn-sky">Lihat Leaderboard</a>
+        <a href="https://github.com/crmzee/CodonCraft/releases/download/v1.0.0/CodonCraft.apk" download="CodonCraft.apk" class="btn-white">Main Sekarang</a>
         <a href="{{ route('feedback.form') }}" class="btn-outline-dark">Pesan &amp; Kesan</a>
       </div>
     </section>
